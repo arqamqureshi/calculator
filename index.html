@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCalculator</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="calculator">
+        <input type="text" id="inputBox" placeholder="">
+        <div>
+            <button onclick="resetVal()">AC</button>
+            <button onclick="removeLast()">DEL</button>
+            <button onclick="printVal('%')">%</button>
+            <button onclick="printVal('/')">/</button>
+        </div>
+        <div>
+            <button onclick="printVal('7')">7</button>
+            <button onclick="printVal('8')">8</button>
+            <button onclick="printVal('9')">9</button>
+            <button onclick="printVal('*')">*</button>
+        </div>
+        <div>
+            <button onclick="printVal('4')">4</button>
+            <button onclick="printVal('5')">5</button>
+            <button onclick="printVal('6')">6</button>
+            <button onclick="printVal('-')">-</button>
+        </div>
+        <div>
+            <button onclick="printVal('1')">1</button>
+            <button onclick="printVal('2')">2</button>
+            <button onclick="printVal('3')">3</button>
+            <button onclick="printVal('+')">+</button>
+        </div>
+        <div>
+            <button onclick="printVal('00')">00</button>
+            <button onclick="printVal('0')">0</button>
+            <button onclick="printVal('.')">.</button>
+            <button onclick="calculate()">=</button>
+        </div>
+    </div>
+    <script>
+        var printVal = function (val) {
+            var setVal = document.getElementById('inputBox');
+            setVal.value += val;
+        }
+        var resetVal = function () {
+            var clearVal = document.getElementById('inputBox');
+            clearVal.value = "0";
+        }
+        var removeLast = function () {
+            var remove = document.getElementById('inputBox');
+            remove.value = remove.value.slice(0, remove.value.length - 1);
+        }
+        var calculate = function () {
+            var inputField = document.getElementById('inputBox');
+            inputField.value = eval(inputField.value);
+        }
+    </script>
+</body>
+
+</html>
